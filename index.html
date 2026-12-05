@@ -105,7 +105,7 @@
         Inventory Application in three areas: Software Design and
         Engineering, Algorithms and Data Structures, and Databases.
         Each section includes a code review video, an accompanying
-        transcript, and an enhanced project download.
+        transcript, an enhancement narrative, and an enhanced project download.
       </p>
 
       <h3>Code Review Introduction</h3>
@@ -186,7 +186,29 @@
         </a>
       </p>
 
-      <!-- Add the finalized enhancement narrative here. -->
+      <h3>Enhancement Narrative</h3>
+
+      <h4>Artifact Description</h4>
+
+      <p>The artifact is an Android inventory application I developed during CS 360: Mobile Architecture and Programming. The original application allowed users to create accounts, sign in, and manage inventory stored in a SQLite database. Users could adjust an item’s quantity one unit at a time using the plus and minus buttons on the inventory screen or enter a larger quantity change through the item detail screen.</p>
+
+      <h4>Selection and Enhancement</h4>
+
+      <p>I selected the CS 360 Inventory Application because it provided a foundation for demonstrating my software development skills through practical improvements to security, usability, and data management. Its account system, inventory controls, and SQLite database offered opportunities to improve how the application handles user access and protects inventory records.</p>
+
+      <p>A major enhancement was implementing role-based access control. New accounts receive the Viewer role, which allows users to view inventory without changing it. Staff can create items and update quantities, while Managers can also delete items. I added an Admin screen for assigning account roles and a safeguard that prevents demoting the last Admin, ensuring someone retains permission to manage users.</p>
+
+      <p>These improvements demonstrate my ability to separate authentication from authorization, organize permission rules into reusable classes, and enforce access checks in database operations. I also updated the interface to hide or disable controls users cannot access and ensured that displayed inventory changes occur only after a successful database operation. Together, these changes make the application more reliable and give users responsibilities appropriate to their roles.</p>
+
+      <p>This enhancement addressed my planned course outcomes related to evaluating computing solutions, using appropriate tools and techniques to deliver value, and developing a security mindset. Reusable permission rules and session management support consistent application behavior, while checks within protected database operations help prevent unauthorized changes. Preventing the last Admin from being demoted also addresses a potential administrative lockout. These improvements support my original outcome-coverage plan without requiring major changes.</p>
+
+      <h4>Reflection</h4>
+
+      <p>Enhancing the inventory application taught me how closely database design, account access, and application behavior are connected. Adding role-based access control required changes to the database, permission rules, and interface so each user could perform only the actions allowed by their role.</p>
+
+      <p>One challenge was preserving existing account information while modifying the database. During development, existing login records were lost, leaving the application without an Admin account. To restore administrative access, I created an account and manually changed its role from Viewer to Admin in the database. This worked as a development recovery step, but it showed me the importance of planning database migrations and establishing a controlled process for creating the first Admin.</p>
+
+      <p>The experience also helped me distinguish between creating the first Admin and protecting existing administrative access. The safeguard that prevents demoting the last Admin addresses the second problem, while preserving accounts during database upgrades requires careful migration planning and testing. Overall, I learned to consider how changes affect existing users and data, as well as whether the new features work.</p>
 
       <h3>Final Artifact</h3>
 
@@ -230,7 +252,29 @@
         </a>
       </p>
 
-      <!-- Add the finalized enhancement narrative here. -->
+      <h3>Enhancement Narrative</h3>
+
+      <h4>Artifact Description</h4>
+
+      <p>The artifact is an Android inventory application originally created during CS 360: Mobile Architecture and Programming. It allows users to create accounts, sign in, and manage inventory records stored in a SQLite database. Users can view items, adjust quantities, and add or delete records. For the Algorithms and Data Structures enhancement in CS 499, I focused on organizing and processing inventory data through searching, sorting, and managing recently used storage locations.</p>
+
+      <h4>Selection and Enhancement</h4>
+
+      <p>I selected the CS 360 Inventory Application because it provided a practical opportunity to demonstrate how algorithms and data structures can improve the organization and usability of inventory data. The application already supported basic inventory management, but enhancing how users locate and organize records made it a stronger example of my software development skills.</p>
+
+      <p>The enhancements included filtering inventory through a search field, sorting items by storage location, and managing a list of recently used locations. These components demonstrate my ability to work with collections, apply filtering and ordering logic, and maintain a limited set of values for reuse. The recent-location feature allows users to select a previously entered location instead of repeatedly typing it, making data entry more convenient and consistent.</p>
+
+      <p>Together, these improvements made the application easier to navigate as the inventory grows. They demonstrate my ability to connect algorithms and data structures to practical user needs by organizing records, narrowing results, and simplifying repetitive tasks.</p>
+
+      <p>This enhancement addressed my planned course outcomes related to designing and evaluating computing solutions using algorithmic principles and applying appropriate techniques and tools to deliver practical value. Searching and sorting help users locate relevant inventory records, while managing recently used locations demonstrates how collections can support reusable information. My overall outcome-coverage plan remains unchanged, with the additional functionality providing further evidence of these skills.</p>
+
+      <h4>Reflection</h4>
+
+      <p>Enhancing this artifact taught me that making an application more efficient does not always mean reducing the number of screens or eliminating every user interaction. I became more comfortable adding screens and navigation steps when they helped the application function as intended. I also learned that some user effort remains necessary. The application can organize information, narrow search results, and simplify data entry, but users still need to provide accurate information and confirm certain changes.</p>
+
+      <p>One challenge was balancing convenience with intentional user actions. I wanted inventory management to be quick, but removing too many steps could make it easier to submit an unintended change. This helped me understand the trade-off between speed and accuracy. A confirmation step takes additional time, but it gives the user an opportunity to catch a mistake before a change is saved.</p>
+
+      <p>Working with searching, sorting, and recently used locations also taught me how data organization affects the user experience. These features reduce repetitive work and help users find relevant records, but their usefulness still depends on consistent input. Overall, the enhancement process taught me to evaluate design decisions based on how well they support reliable, understandable workflows.</p>
 
       <h3>Final Artifact</h3>
 
@@ -274,7 +318,27 @@
         </a>
       </p>
 
-      <!-- Add the finalized enhancement narrative here. -->
+      <h3>Enhancement Narrative</h3>
+
+      <h4>Artifact Description</h4>
+
+      <p>The artifact is an Android inventory management application originally created during CS 360: Mobile Architecture and Programming. It uses a local SQLite database to store user accounts and inventory records, allowing users to retrieve, add, update, and delete data through the application. For the Databases enhancement in CS 499, I expanded the existing database to support accountability and tracking inventory changes.</p>
+
+      <h4>Selection and Enhancement</h4>
+
+      <p>I selected this artifact because it provided an opportunity to extend a database beyond basic create, read, update, and delete (CRUD) operations to support historical tracking. I added an audit table that records inventory changes, including previous and updated quantities, location changes, the responsible user, and the time and type of action.</p>
+
+      <p>These components demonstrate my ability to organize related data and connect database operations with application behavior. The audit trail makes inventory changes traceable and demonstrates how multiple database tables can work together to support practical business needs. It also complements the application’s role-based access controls by recording who performed inventory changes.</p>
+
+      <p>This enhancement addressed my planned course outcomes related to using appropriate computing techniques and tools to deliver value and developing a security mindset. Extending SQLite with an audit table supports data management and accountability, while recording user actions provides information for reviewing changes. My outcome-coverage plan remains unchanged, with the completed enhancement providing evidence of database design and its application to business needs.</p>
+
+      <h4>Reflection</h4>
+
+      <p>Enhancing this artifact taught me that a seemingly straightforward database change can require several iterations to implement successfully. Each time I thought one section was complete, I discovered another part of the application that needed adjustment to support it. Adding the audit trail reinforced my understanding of how database operations, application logic, and user interactions depend on one another.</p>
+
+      <p>One challenge was deciding how far to expand the application’s scope. The existing database uses local SQLite storage, which limits sharing data across devices. I considered integrating a cloud-based service, but doing so would introduce additional decisions about authentication, shared access, and how users would be organized. These changes would significantly expand the project’s requirements.</p>
+
+      <p>Ultimately, I focused on improving the existing database and making inventory changes traceable. This process taught me to weigh additional functionality against implementation complexity and recognize when an enhancement serves the project’s goals. I learned that sound software development includes making deliberate decisions about scope and choosing improvements that provide practical value.</p>
 
       <h3>Final Artifact</h3>
 
