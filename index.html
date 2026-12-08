@@ -223,6 +223,8 @@
       <p>One challenge was preserving existing account information while modifying the database. During development, existing login records were lost, leaving the application without an Admin account. To restore administrative access, I created an account and manually changed its role from Viewer to Admin in the database. This worked as a development recovery step, but it showed me the importance of planning database migrations and establishing a controlled process for creating the first Admin.</p>
 
       <p>The experience also helped me distinguish between creating the first Admin and protecting existing administrative access. The safeguard that prevents demoting the last Admin addresses the second problem, while preserving accounts during database upgrades requires careful migration planning and testing. Overall, I learned to consider how changes affect existing users and data, as well as whether the new features work.</p>
+      <h4>Testing</h4>
+<p>I cleared the database and created a new account. The first account received the Viewer role by default, which showed that a fresh installation does not automatically create an Admin. Once an Admin was in place, I verified that the application blocked attempts to demote the last Admin. I then changed a second account’s role and checked that features outside each role’s permissions were disabled or inaccessible.</p>
 
       <h3>Final Artifact</h3>
 
