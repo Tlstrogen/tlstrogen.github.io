@@ -369,6 +369,8 @@
       <p>One challenge was deciding how far to expand the application’s scope. The existing database uses local SQLite storage, which limits sharing data across devices. I considered integrating a cloud-based service, but doing so would introduce additional decisions about authentication, shared access, and how users would be organized. These changes would significantly expand the project’s requirements.</p>
 
       <p>Ultimately, I focused on improving the existing database and making inventory changes traceable. This process taught me to weigh additional functionality against implementation complexity and recognize when an enhancement serves the project’s goals. I learned that sound software development includes making deliberate decisions about scope and choosing improvements that provide practical value.</p>
+      <h4>Testing</h4>
+<p>I used test inventory records to verify that creating, updating, and deleting an item produced an audit entry tied to the account that performed the action. I also checked that a storage-location change appeared in the audit history. During testing, I found that I sometimes had to sign out before the latest change appeared. That exposed a refresh issue I did not resolve. With more time, I would label location changes separately from general updates and use a stable SKU so audit entries are easier to trace back to the same item.</p>
 
       <h3>Final Artifact</h3>
 
